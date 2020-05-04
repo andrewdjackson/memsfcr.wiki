@@ -18,3 +18,9 @@ fcr.go-->>webinterface.go: ToWebChannel
 webinterface.go->>websocket : sendToWeb()
 websocket->>WebView:onmessage
 ```
+
+@startuml
+skinparam monochrome true
+Alpha -> Bravo
+Bravo -> Alpha
+@enduml
