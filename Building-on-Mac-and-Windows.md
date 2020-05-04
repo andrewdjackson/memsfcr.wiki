@@ -1,7 +1,7 @@
 MemFCR contains the source files and build files for you to compile the code on your Mac or PC.
 
 ***
-== Building for Linux / BSD / OS X ==
+### Building for Linux / BSD / OS X
 
 The following software is required:
 
