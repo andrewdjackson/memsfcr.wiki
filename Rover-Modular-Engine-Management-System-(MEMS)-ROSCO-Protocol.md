@@ -1,12 +1,10 @@
-# Rover MEMS 1.6 Code Reader
-
-## ROSCO Protocol
+# MEMS 1.6/1.9
+## Rover Service Communications Protocol (ROSCO)
+_original information courtesy of Colin Bourassa, which I have updated based on additional sources including LeopoldG and Haro78 who also have written Mems Diagnostic software_
 
 The ECU's diagnostic port uses a serial protocol, with 8 data bits, no parity, and 1 stop bit, running at 9600 bps.
 
-When a diagnotic tool (or a PC running diagnostic software) is first connected to the ECU, it must send an initialization sequence to enable further communication. I haven't looked inside the SPi MEMS firmware and I've only run experiments with a single car, so I can't provide any further insight on the meaning of this sequence. I'd certainly like to hear from anyone who has more information. Note that the first byte returned by the ECU appears to always be an echo of the command byte.
-
-## Table 1: Initialization sequence
+## Table 1: Initialisation sequence
 
 | Sent by tool | Response from ECU (MNE101170) | Response from ECU (MNE101070) |
 | --- | --- | --- |
@@ -14,7 +12,7 @@ When a diagnotic tool (or a PC running diagnostic software) is first connected t
 | 75 | 75 | 75 |
 | D0 | D0 99 00 03 03 | D0 99 00 02 03 |
 
-Once the initialization sequence is complete, any of several single-byte commands may be sent to the ECU. They are described in Table 3.
+Once the initialisation sequence is complete, any of several single-byte commands may be sent to the ECU. They are described in Table 3.
 
 Some of the commands appear to increment or decrement settings that have a predefined range. The settings that I've found are described in Table 2.
 
@@ -27,7 +25,7 @@ Some of the commands appear to increment or decrement settings that have a prede
 | Idle speed | 80 | 78 | 88 | 92 | 91 |
 | Ignition advance offset | 80 | 74 | 8C | 94 | 93 |
 
-Although some of the actuators have pairs of on/off commands to drive them, I've found that the system fitted to the Mini SPi will actually turn off the AC relay, PTC relay, and fuel pump relay automatically after a short time (i.e. without requiring the 'off' command). The 'off' command is acknowledged by the ECU, but apparently has no effect.
+Although some of the actuators have pairs of on/off commands to drive them, I've found that the system fitted to the Mini SPI will actually turn off the AC relay, PTC relay, and fuel pump relay automatically after a short time (i.e. without requiring the 'off' command). The 'off' command is acknowledged by the ECU, but apparently has no effect.
 
 ## Table 3: Protocol command bytes (values in hex)
 
