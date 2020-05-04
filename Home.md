@@ -2,28 +2,19 @@
 ## MemsFCR
 
 ### Architecture
-
-            --------------------------------
-WebView                index.html
-                  
-            --------------------------------
-                       memsdata.js
-Websocket            ↑            ↓
-Client
-            --------------------------------
-                     webinterface.go
-Websocket            ↑            ↓
-Server         ToWebChannel  FromWebChannel
-            --------------------------------
-                         fcr.go
-Fault Code           ↑            ↓
-Reader           ECUToFCR     FCRToECU
-            --------------------------------
-ECU Serial               rosco.go
-Comms                ↑            ↓
-                   RxECU        TxECU
-
-            =================================
-
-                      Physical ECU or
-            Virtual Serial Port -> Memsulator
+```mermaid
+sequenceDiagram
+WebView ->> websocket: onmessage
+websocket ->> webinterface.go : wsHandler
+webinterface.go-->> fcr.go: FromWebChannel
+fcr.go-->> rosco.go: FCRToECU channel
+rosco.go-->> serialPort: TxECU channel
+serialPort-->>ECU: byte array
+ECU-->>ECU: execute command
+ECU-->>serialPort: byte array
+serialPort-->>rosco.go: RxECU channel
+rosco.go-->>fcr.go: ECUToFCR channel
+fcr.go-->>webinterface.go: ToWebChannel
+webinterface.go->>websocket : sendToWeb()
+websocket->>WebView:onmessage
+```
